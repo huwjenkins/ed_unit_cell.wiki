@@ -124,7 +124,7 @@ Now we can filter out the scaled reflections:
 
 `dials.filter_reflections scaled.refl flag_expression="scaled&integrated_prf"`
 
-and refine a static unit cells for all datasets together:
+and refine static unit cells for all datasets together:
 
 `dials.refine scaled.expt filtered.refl output.experiments=joint_refined.expt output.reflections=joint_refined.refl detector.fix_list=Tau2,Tau3 scan_varying=false`
 

@@ -2,7 +2,7 @@
 
 Here are the instructions to reproduce the results. I used DIALS 3.7.0-g897f05b2d-release. 
 
-The raw data (11 datasets from 11 crystals) are available on [zenodo](https://zenodo.org/record/4895412). The detector distance reported on zenodo (838.5 mm) was calibrated earlier on in the microscope session by recording data from an aluminium [calibration specimen](https://www.agarscientific.com/camera-length) and fitting rings to the unit cell of Aluminium - 4.0494 Å. 
+The raw data (11 datasets from 11 crystals) are available on [zenodo](https://zenodo.org/record/4895412). The detector distance reported on zenodo (838.5 mm) was calibrated earlier on in the microscope session by recording data from an aluminium [calibration specimen](https://www.agarscientific.com/camera-length) and fitting rings to the unit cell of aluminium - 4.0494 Å. 
 
 ## Triclinic
 

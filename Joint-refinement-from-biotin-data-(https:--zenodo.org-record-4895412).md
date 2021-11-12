@@ -80,7 +80,7 @@ I used profile fitted reflections because the decision making from this table se
 and turned absorption correction off because I'm not confident the model is appropriate for electron diffraction data. That gives some reasonable merging statistics:
 
 ```
-igh resolution limit                           0.75    2.03    0.75
+High resolution limit                           0.75    2.03    0.75
 Low resolution limit                           10.50   10.50    0.76
 Completeness                                  100.0   100.0   100.0
 Multiplicity                                   11.0     8.9    10.7

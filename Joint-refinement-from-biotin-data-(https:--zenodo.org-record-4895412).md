@@ -10,7 +10,7 @@ First process all datasets separately using a standard DIALS workflow:
 
 `dials.import /path/to/"${dataset}/"${dataset}"_*.mrc goniometer.axes=1,0,0 distance=838.5 panel.pedestal=-64`
 
-I applied a pedestal of -64 to deal with the negative background at high resolution which stops DIALS modelling the background leading to failure to profile fit these reflections (https://github.com/dials/dials/issues/1732). The beam was aligned with the centre of the detector using diffraction shift whist observing diffraction from the calibration standard (live view on Ceta-D and circle on the screen in TIA). This means the default beam centre (centre of the detector) is an accurate enough starting point for `dials.search_beam_centre` to refine it:
+I applied a pedestal of -64 to deal with the negative background at high resolution which stops DIALS modelling the background leading to failure to profile fit these reflections (https://github.com/dials/dials/issues/1732). The direct beam (blocked by the beam stop!) was aligned with the centre of the detector using diffraction shift whist observing the first powder ring from the calibration standard (live view on Ceta-D and circle on the screen in TIA). This means the default beam centre (centre of the detector) is an accurate enough starting point for `dials.search_beam_centre` to refine it:
 
 ```
 xtal_001: Shift: -0.33, -0.15 mm (-11.8, -5.5 px)

@@ -336,6 +336,8 @@ But at 20 iterations it's getting worse:
   distance: 835.472
 ```
 
+This could be controlled with use of `absolute_cutoffs` and `rmsd_cutoff=absolute` options to `dials.refine`
+
 ## Using only strong reflections.
 
 By default `dials.two_theta_refine` uses only strong reflections for refinement and does no outlier rejection. Let's try that.

@@ -336,7 +336,7 @@ But at 20 iterations it's getting worse:
   distance: 835.472
 ```
 
-This could be controlled with use of `absolute_cutoffs` and `rmsd_cutoff=absolute` options to `dials.refine`
+This could be controlled with use of `absolute_cutoffs` and `rmsd_cutoff=absolute` options to `dials.refine` NB `RMSD_Phi` is _reported_ in degrees but the target value in `absolute_cutoffs` needs to be in radians! 
 
 ## Using only strong reflections.
 

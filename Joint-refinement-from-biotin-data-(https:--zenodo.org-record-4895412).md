@@ -146,7 +146,7 @@ This takes a while and the unit cells for each dataset are pretty close to that 
     Unit cell: 5.222(2), 10.371(4), 21.066(9), 90.383(5), 89.946(5), 90.083(3)
 ```
 
-and the refined detector distances:
+and the refined detector distances (`dials.show joint_refined.expt | grep distance`):
 
 ```
   distance: 837.681
@@ -335,4 +335,95 @@ But at 20 iterations it's getting worse:
   distance: 839.805
   distance: 835.472
 ```
+
+## Using only strong reflections.
+
+By default `dials.two_theta_refine` uses only strong reflections for refinement and does no outlier rejection. Let's try that.
+
+### P1
+
+`dials.filter_reflections scaled.{expt,refl} flag_expression="scaled&integrated_prf&strong"`
+
+`dials.refine scaled.expt filtered.refl output.experiments=joint_refined.expt output.reflections=joint_refined.refl detector.fix_list=Tau2,Tau3 scan_varying=false outlier.algorithm=null`
+
+Refined distances:
+
+```
+  distance: 838.632
+  distance: 838.385
+  distance: 838.616
+  distance: 838.434
+  distance: 838.229
+  distance: 838.544
+  distance: 838.44
+  distance: 838.519
+  distance: 838.634
+  distance: 838.323
+  distance: 838.635
+```
+
+Mean 838.49 mm standard deviation 0.13 mm.
+
+### P222
+
+As above. Now refinement converges in 14 iterations:
+
+```
++--------+--------+----------+----------+------------+
+|   Step |   Nref |   RMSD_X |   RMSD_Y |   RMSD_Phi |
+|        |        |     (mm) |     (mm) |      (deg) |
+|--------+--------+----------+----------+------------|
+|      0 |  10547 | 0.21753  | 0.16341  |    1.2412  |
+|      1 |  10547 | 0.16447  | 0.12598  |    1.2484  |
+|      2 |  10547 | 0.092588 | 0.073767 |    1.2496  |
+|      3 |  10547 | 0.040638 | 0.033967 |    1.2123  |
+|      4 |  10547 | 0.027259 | 0.023877 |    1.1122  |
+|      5 |  10547 | 0.026305 | 0.024002 |    0.94471 |
+|      6 |  10547 | 0.025702 | 0.02453  |    0.70604 |
+|      7 |  10547 | 0.025186 | 0.024579 |    0.48871 |
+|      8 |  10547 | 0.025015 | 0.02312  |    0.384   |
+|      9 |  10547 | 0.024914 | 0.022858 |    0.33314 |
+|     10 |  10547 | 0.024903 | 0.022682 |    0.32524 |
+|     11 |  10547 | 0.024903 | 0.022666 |    0.32395 |
+|     12 |  10547 | 0.024905 | 0.022666 |    0.32359 |
+|     13 |  10547 | 0.024906 | 0.022666 |    0.32353 |
+|     14 |  10547 | 0.024906 | 0.022666 |    0.32352 |
++--------+--------+----------+----------+------------+
+```
+
+Unit cells look good:
+
+```
+    Unit cell: 5.208(10), 10.33(2), 20.97(4), 90.0, 90.0, 90.0
+    Unit cell: 5.197(10), 10.36(2), 21.01(4), 90.0, 90.0, 90.0
+    Unit cell: 5.230(10), 10.37(2), 20.97(4), 90.0, 90.0, 90.0
+    Unit cell: 5.218(10), 10.33(2), 21.02(4), 90.0, 90.0, 90.0
+    Unit cell: 5.218(10), 10.36(2), 21.00(4), 90.0, 90.0, 90.0
+    Unit cell: 5.227(10), 10.32(2), 20.99(4), 90.0, 90.0, 90.0
+    Unit cell: 5.230(10), 10.34(2), 20.97(4), 90.0, 90.0, 90.0
+    Unit cell: 5.224(10), 10.33(2), 20.91(4), 90.0, 90.0, 90.0
+    Unit cell: 5.215(10), 10.34(2), 21.02(4), 90.0, 90.0, 90.0
+    Unit cell: 5.220(10), 10.34(2), 20.95(4), 90.0, 90.0, 90.0
+    Unit cell: 5.221(10), 10.38(2), 21.14(4), 90.0, 90.0, 90.0
+```
+
+And refined detector distances are similar to triclinic case:
+```
+  distance: 838.513
+  distance: 838.54
+  distance: 838.569
+  distance: 838.501
+  distance: 838.187
+  distance: 838.424
+  distance: 838.431
+  distance: 838.431
+  distance: 838.37
+  distance: 838.439
+  distance: 838.647
+```
+Mean 838.46 mm standard deviation 0.11 mm. 
+
+This looks like a good approach! 
+
+
 
